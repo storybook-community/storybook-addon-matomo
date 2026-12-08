@@ -105,6 +105,18 @@ addons.setConfig({
 
 ## Options
 
+To turn tracking off without removing the config (e.g. for local development), pass `enabled: false`. The Matomo script is then never loaded, and `baseUrl` and `siteId` are not required:
+
+```ts
+// .storybook/manager.ts
+addons.setConfig({
+  matomo: {
+    // ...
+    enabled: process.env.NODE_ENV === 'production',
+  },
+})
+```
+
 To enable Matomo's heartbeat timer that more accurately tracks time spent on a page, pass `heartbeat: true` to the config:
 
 ```ts

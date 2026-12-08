@@ -144,6 +144,18 @@ describe('configuration', () => {
       )
     },
   )
+
+  it('loads nothing when enabled is false, even without baseUrl or siteId', () => {
+    const error = vi.spyOn(logger, 'error')
+
+    const addon = loadAddon({ enabled: false })
+    addon.navigate('/story/example-button--secondary', secondaryStory)
+    addon.emit(Events.STORY_CHANGED, 'example-button--secondary')
+
+    expect(window._paq).toEqual([])
+    expect(injectedScripts()).toEqual([])
+    expect(error).not.toHaveBeenCalled()
+  })
 })
 
 describe('tracker initialisation', () => {

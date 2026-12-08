@@ -49,6 +49,11 @@ addons.register(ADDON_ID, (api) => {
     return
   }
 
+  if (config[KEY].enabled === false) {
+    logger.info('Matomo addon is disabled through matomo.enabled.')
+    return
+  }
+
   if (!config[KEY].baseUrl) {
     logger.error(
       `matomo.baseUrl must be set to the URL where your Matomo instance is running. Disabling analytics.`,
