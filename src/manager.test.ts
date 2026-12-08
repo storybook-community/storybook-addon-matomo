@@ -171,6 +171,15 @@ describe('tracker initialisation', () => {
 
     expect(window._paq).toContainEqual(['enableHeartBeatTimer'])
   })
+
+  it('disables cookies before the first page view when disableCookies is set', () => {
+    loadAddon({ baseUrl: BASE_URL, siteId: '42', disableCookies: true })
+
+    expect(window._paq.slice(0, 2)).toEqual([
+      ['disableCookies'],
+      ['trackPageView'],
+    ])
+  })
 })
 
 describe('page views', () => {

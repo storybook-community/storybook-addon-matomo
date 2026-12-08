@@ -117,6 +117,18 @@ addons.setConfig({
 })
 ```
 
+To stop Matomo from setting any cookies, pass `disableCookies: true`:
+
+```ts
+// .storybook/manager.ts
+addons.setConfig({
+  matomo: {
+    // ...
+    disableCookies: true,
+  },
+})
+```
+
 ## Contributing
 
 ### Code of Conduct

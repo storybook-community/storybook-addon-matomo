@@ -62,6 +62,12 @@ addons.register(ADDON_ID, (api) => {
     return
   }
 
+  // Matomo requires disableCookies before the first trackPageView.
+  if (config[KEY].disableCookies) {
+    logger.debug('Disabling Matomo cookies.')
+    window._paq.push(['disableCookies'])
+  }
+
   // Tracker initialisation requires these specific events, and downloading the script.
   window._paq.push(['trackPageView'])
   window._paq.push(['enableLinkTracking'])
